@@ -1,20 +1,12 @@
-
 import streamlit as st
 from rag_engine import load_base, ask_rag
 
-# =====================================================
-# PAGE CONFIGURATION
-# =====================================================
+st.set_page_config(page_title="Heritage AI", layout="centered")
 
-st.set_page_config(
-    page_title="Heritage AI",
-    page_icon="📜",
-    layout="centered"
-)
 
-# =====================================================
-# SIDEBAR CSS
-# =====================================================
+# =========================================================
+# COLORFUL SIDEBAR
+# =========================================================
 
 with st.sidebar:
 
@@ -131,13 +123,7 @@ with st.sidebar:
 
     st.markdown("---")
 
-    page = st.session_state.get("sidebar_page", "pipeline")
-
-    # =================================================
-    # PIPELINE PAGE
-    # =================================================
-
-    if page == "pipeline":
+    if st.session_state.get("sidebar_page") == "pipeline":
 
         st.markdown(
             '<div class="pipeline-title">🔄 RAG Pipeline</div>',
@@ -146,159 +132,148 @@ with st.sidebar:
 
         st.caption("How our History AI works")
 
-        pipeline_items = [
-            ("📚 1. History Documents", "p1"),
-            ("📄 2. Document Loading", "p2"),
-            ("✂️ 3. Text Chunking", "p3"),
-            ("🔢 4. Embeddings", "p4"),
-            ("🗄️ 5. Vector Index", "p5"),
-            ("🔍 6. Retrieval", "p6"),
-            ("🧠 7. LLM", "p7"),
-            ("💬 8. Final Answer", "p8")
-        ]
+        st.markdown(
+            '<div class="pipeline-item p1">📚 1. History Documents</div>',
+            unsafe_allow_html=True
+        )
 
-        for label, css_class in pipeline_items:
-            st.markdown(
-                f'<div class="pipeline-item {css_class}">'
-                f'{label}</div>',
-                unsafe_allow_html=True
-            )
+        st.markdown(
+            '<div class="pipeline-item p2">📄 2. Document Loading</div>',
+            unsafe_allow_html=True
+        )
 
-    # =================================================
-    # INFORMATION PAGE
-    # =================================================
+        st.markdown(
+            '<div class="pipeline-item p3">✂️ 3. Text Chunking</div>',
+            unsafe_allow_html=True
+        )
 
-    elif page == "info":
+        st.markdown(
+            '<div class="pipeline-item p4">🔢 4. Embeddings</div>',
+            unsafe_allow_html=True
+        )
+
+        st.markdown(
+            '<div class="pipeline-item p5">🗄️ 5. Vector Index</div>',
+            unsafe_allow_html=True
+        )
+
+        st.markdown(
+            '<div class="pipeline-item p6">🔍 6. Retrieval</div>',
+            unsafe_allow_html=True
+        )
+
+        st.markdown(
+            '<div class="pipeline-item p7">🧠 7. LLM</div>',
+            unsafe_allow_html=True
+        )
+
+        st.markdown(
+            '<div class="pipeline-item p8">💬 8. Final Answer</div>',
+            unsafe_allow_html=True
+        )
+
+    elif st.session_state.get("sidebar_page") == "info":
 
         st.markdown(
             '<div class="info-title">ℹ️ About Heritage AI</div>',
             unsafe_allow_html=True
         )
 
-        st.markdown("""
-        <div class="info-box model-box">
-            <div class="info-heading">🤖 Our Model</div>
-            <p>
-            Heritage AI is a RAG-based history chatbot.
-            It retrieves relevant historical information
-            from our knowledge base and uses an LLM
-            to generate contextual answers.
-            </p>
-        </div>
+        st.markdown(
+            """
+            <div class="info-box model-box">
+                <div class="info-heading">🤖 Our Model</div>
+                <p>
+                Heritage AI is a RAG-based history chatbot.
+                It retrieves relevant historical information from
+                our knowledge base and uses an LLM to generate
+                contextual answers.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
-        <div class="info-box tech-box">
-            <div class="info-heading">🛠️ Technologies Used</div>
-            <p>
-            🐍 Python<br>
-            🎈 Streamlit<br>
-            🔎 RAG<br>
-            🔢 Embeddings<br>
-            🗄️ FAISS Vector Database<br>
-            🧠 Groq LLM
-            </p>
-        </div>
+        st.markdown(
+            """
+            <div class="info-box tech-box">
+                <div class="info-heading">🛠️ Technologies Used</div>
+                <p>
+                🐍 Python<br>
+                🎈 Streamlit<br>
+                🔎 RAG<br>
+                🔢 Embeddings<br>
+                🗄️ Vector Index<br>
+                🧠 Groq LLM
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
-        <div class="info-box member-box">
-            <div class="info-heading">👥 Group Members</div>
-            <p>
-            👤 Lohita R Patil<br>
-            👤 Member 2<br>
-            👤 Member 3<br>
-            👤 Member 4
-            </p>
-        </div>
+        st.markdown(
+            """
+            <div class="info-box member-box">
+                <div class="info-heading">👥 Group Members</div>
+                <p>
+                👤 Lohita R Patil<br>
+                👤 Member 2<br>
+                👤 Member 3<br>
+                👤 Member 4
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
-        <div class="info-box goal-box">
-            <div class="info-heading">🎯 Our Goal</div>
-            <p>
-            Make history learning interactive, simple
-            and accessible using Artificial Intelligence.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            """
+            <div class="info-box goal-box">
+                <div class="info-heading">🎯 Our Goal</div>
+                <p>
+                Make history learning interactive, simple
+                and accessible using Artificial Intelligence.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
 
-# =====================================================
+# =========================================================
 # MAIN CHATBOT
-# =====================================================
+# =========================================================
 
-st.title("📜 Heritage AI")
+st.title("Heritage AI")
 
 st.caption(
-    "Learn from the past, understand the present, "
-    "and explore history through an interactive AI chatbot."
+    "Learn from the past, understand the present, and explore history "
+    "through an interactive AI-powered chatbot."
 )
 
-st.caption("RAG Pipeline with Multiple Files")
-st.caption("Created by Group 10")
+st.caption("RAG pipeline with multiple files")
+st.caption("Created by Group10")
 
-st.divider()
-
-# =====================================================
-# GROQ API KEY
-# =====================================================
-
-try:
-    my_key = st.secrets["GROQ_API_KEY"]
-
-except (KeyError, FileNotFoundError):
-    st.error(
-        "Groq API key is missing. "
-        "Please add GROQ_API_KEY in Streamlit Secrets."
-    )
-    st.stop()
+my_key = st.secrets["GROQ_API_KEY"]
 
 
-# =====================================================
-# LOAD RAG DATABASE
-# =====================================================
-
-@st.cache_resource(show_spinner="Loading history documents...")
+@st.cache_resource
 def initiate_rag():
-
     return load_base("history")
 
 
-try:
+index, embed_model, chunks = initiate_rag()
 
-    index, embed_model, chunks = initiate_rag()
-
-    if index is None or embed_model is None or not chunks:
-        st.error("History database is empty. Check your PDF files.")
-        st.stop()
-
-    st.success("History knowledge base loaded successfully!")
-
-except Exception as e:
-
-    st.error("Unable to load the history knowledge base.")
-
-    st.exception(e)
-
-    st.stop()
-
-
-# =====================================================
-# CHAT HISTORY
-# =====================================================
 
 if "chat_hist" not in st.session_state:
-
     st.session_state.chat_hist = []
 
-
-# DISPLAY OLD MESSAGES
 
 for qa in st.session_state.chat_hist:
 
     with st.chat_message(qa["role"]):
-
         st.write(qa["content"])
 
-
-# =====================================================
-# USER QUESTION
-# =====================================================
 
 question = st.chat_input(
     "Ask anything about history and archaeology..."
@@ -307,49 +282,33 @@ question = st.chat_input(
 
 if question:
 
-    st.session_state.chat_hist.append({
-        "role": "user",
-        "content": question
-    })
+    st.session_state.chat_hist.append(
+        {"role": "user", "content": question}
+    )
 
     with st.chat_message("user"):
-
         st.write(question)
 
     with st.chat_message("assistant"):
 
-        with st.spinner("Searching historical documents..."):
+        with st.spinner("Asking RAG for answer"):
 
-            try:
+            answer = ask_rag(
+                question,
+                embed_model,
+                chunks,
+                index,
+                api_key=my_key
+            )
 
-                answer = ask_rag(
-                    question,
-                    embed_model,
-                    chunks,
-                    index,
-                    api_key=my_key
-                )
+            st.write(answer)
 
-                st.write(answer)
-
-                st.session_state.chat_hist.append({
-                    "role": "assistant",
-                    "content": answer
-                })
-
-            except Exception as e:
-
-                st.error("Unable to generate an answer.")
-
-                st.exception(e)
+            st.session_state.chat_hist.append(
+                {"role": "assistant", "content": answer}
+            )
 
 
-# =====================================================
-# CLEAR CHAT
-# =====================================================
-
-if st.button("🗑️ Clear Chat"):
+if st.button("Clear chat"):
 
     st.session_state.chat_hist = []
-
     st.rerun()
